@@ -3,25 +3,32 @@ members = []
 next_member_id = 1
 
 
+
 def register_member(name, email):
     global next_member_id
 
     if not name or not email:
         return False
 
-    if any(member["email"] == email for member in members):
+    normalized_email = email.strip().lower()
+
+    if any(
+        member["email"].strip().lower() == normalized_email
+        for member in members
+    ):
         return False
 
     member = {
         "id": next_member_id,
         "name": name,
-        "email": email
+        "email": normalized_email
     }
 
     members.append(member)
     next_member_id += 1
 
     return True
+
 
 
 def get_all_members():
