@@ -91,3 +91,13 @@ def get_available_copies(book_id):
             return book["available_copies"]
 
     return None
+
+
+def get_available_books():
+    available_books = []
+
+    for book in books:
+        if book["available_copies"] > 0:
+            available_books.append(book)
+
+    return available_books
