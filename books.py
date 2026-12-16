@@ -1,5 +1,5 @@
 
-books = []
+books = []  # Main library collection
 next_book_id = 1
 
 
