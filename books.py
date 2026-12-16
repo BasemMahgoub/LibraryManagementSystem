@@ -1,5 +1,5 @@
 
-books = []
+books = []  # Stores all library books
 next_book_id = 1
 
 
