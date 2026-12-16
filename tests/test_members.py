@@ -87,7 +87,7 @@ def test_delete_non_existing_member():
 
     assert result is False
 
-
+#Bug reproduction
 def test_register_duplicate_email_case_insensitive():
     member_module.register_member(
         "Ahmed", "Ahmed@gmail.com"
@@ -98,3 +98,17 @@ def test_register_duplicate_email_case_insensitive():
     )
 
     assert result is False
+
+#Regression Testing
+def test_register_different_emails():
+    result1 = member_module.register_member(
+        "Ahmed", "ahmed@gmail.com"
+    )
+
+    result2 = member_module.register_member(
+        "Mohamed", "mohamed@gmail.com"
+    )
+
+    assert result1 is True
+    assert result2 is True
+    assert len(member_module.members) == 2
