@@ -61,3 +61,12 @@ def test_add_book_with_string_copies():
     result = book_module.add_book("Python", "Ahmed", "five")
 
     assert result is False
+
+#pull request test
+def test_count_available_books():
+    book_module.add_book("Python", "Ahmed", 3)
+    book_module.add_book("Java", "Mohamed", 2)
+
+    result = book_module.count_available_books()
+
+    assert result == 2
