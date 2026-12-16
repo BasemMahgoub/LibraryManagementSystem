@@ -101,3 +101,12 @@ def get_available_books():
             available_books.append(book)
 
     return available_books
+
+def count_available_books():
+    count = 0
+
+    for book in books:
+        if book["available_copies"] > 0:
+            count += 1
+
+    return count
